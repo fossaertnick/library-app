@@ -1,0 +1,104 @@
+:root {
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --line: #e2ddd3;
+  --paper: #ffffff;
+  --background: #f7f4ee;
+  --accent: #1f5f5b;
+  --accent-soft: #dcebe9;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --warning: #92580c;
+  --warning-soft: #fdf1dc;
+  --success: #1c6b3c;
+  --success-soft: #e1f3e7;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+h2 {
+  margin: 1.8rem 0 0.6rem;
+  font-size: 1.15rem;
+}
+
+h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+.card {
+  padding: 1rem 1.2rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.spread {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.plain {
+  margin: 0;
+  list-style: none;
+}
+
+.plain:not(.card) {
+  padding: 0;
+}
+
+/* a remark right after a link or a badge */
+a + .small,
+.badge + .small {
+  margin-left: 0.4rem;
+}
+
+.notice {
+  margin: 0.8rem 0;
+  padding: 0.6rem 0.9rem;
+  color: var(--success);
+  background: var(--success-soft);
+  border-radius: 8px;
+}
