@@ -19,7 +19,7 @@ export const finesApi = {
     http.get<Fine[]>(`/fines${query({ memberId: filter.memberId, open: filter.all ? 'false' : undefined })}`),
   add: (fine: NewFine) => http.post<Fine>('/fines', fine),
   pay: (id: number) => http.post<Fine>(`/fines/${id}/pay`),
-  waive: (id: number) => http.post<Fine>(`/fines/${id}/waive`),
+  waive: (id: number, reason: string) => http.post<Fine>(`/fines/${id}/waive`, { reason }),
   payAll: (memberId: number) => http.post<{ paid: number; amount: number }>(`/members/${memberId}/pay-fines`),
 };
 

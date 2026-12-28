@@ -16,7 +16,7 @@ export function lateFine(ctx: Context, loan: Loan, day: string): number {
 }
 
 export function addFine(ctx: Context, data: Pick<Fine, 'memberId' | 'loanId' | 'reason' | 'amount' | 'note'>): Fine {
-  return ctx.store.fines.insert({ ...data, createdOn: today(ctx), paidOn: null, waivedOn: null });
+  return ctx.store.fines.insert({ ...data, createdOn: today(ctx), paidOn: null, waivedOn: null, waivedReason: null });
 }
 
 /** A fine added by hand at the desk, e.g. for a damaged book. */
@@ -59,10 +59,13 @@ export function payAll(ctx: Context, memberId: number): { paid: number; amount: 
   return { paid: fines.length, amount };
 }
 
-export function waiveFine(ctx: Context, id: number): Fine {
+/** Lets a member off a fine; the reason stays with the fine. */
+export function waiveFine(ctx: Context, id: number, reason: string): Fine {
   const fine = openFine(ctx, id);
   fine.waivedOn = today(ctx);
-  record(ctx, 'members', `Fine of € ${fine.amount.toFixed(2)} waived for ${ctx.store.members.get(fine.memberId).name}`);
+  fine.waivedReason = reason;
+  const { name } = ctx.store.members.get(fine.memberId);
+  record(ctx, 'members', `Fine of € ${fine.amount.toFixed(2)} waived for ${name}: ${reason}`);
   return fine;
 }
 

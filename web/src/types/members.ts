@@ -42,6 +42,7 @@ export interface Fine {
   createdOn: string;
   paidOn: string | null;
   waivedOn: string | null;
+  waivedReason: string | null;
 }
 
 export interface NewFine {

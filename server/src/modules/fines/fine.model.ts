@@ -11,4 +11,5 @@ export interface Fine {
   createdOn: string;
   paidOn: string | null;
   waivedOn: string | null; // the member does not have to pay
+  waivedReason: string | null;
 }

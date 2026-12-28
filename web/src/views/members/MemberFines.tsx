@@ -54,7 +54,7 @@ export function MemberFines({ member, onChanged }: { member: Member; onChanged: 
         fines={fines ?? []}
         busy={busy}
         onPay={(fine) => change(() => finesApi.pay(fine.id))}
-        onWaive={(fine) => change(() => finesApi.waive(fine.id))}
+        onWaived={refresh}
       />
       {adding && <FineDialog member={member} onClose={() => setAdding(false)} onSaved={saved} />}
     </>

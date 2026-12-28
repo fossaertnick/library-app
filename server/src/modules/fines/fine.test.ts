@@ -10,7 +10,8 @@ describe('fines', () => {
     const { ctx, member } = testContext();
     const [paid, waived] = [add(ctx, 1.1), add(ctx, 2.2), add(ctx, 3.3)];
     payFine(ctx, paid.id);
-    waiveFine(ctx, waived.id);
+    waiveFine(ctx, waived.id, 'Library was closed');
+    expect(waived.waivedReason).toBe('Library was closed');
     expect(balanceOf(ctx, member.id)).toBe(3.3);
     expect(listFines(ctx, { open: true })).toHaveLength(1);
     expect(listFines(ctx, { open: false, memberId: member.id })).toHaveLength(3);

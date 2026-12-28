@@ -45,7 +45,7 @@ export function FinesView() {
         busy={busy}
         showMember
         onPay={(fine) => change(() => finesApi.pay(fine.id))}
-        onWaive={(fine) => change(() => finesApi.waive(fine.id))}
+        onWaived={reload}
       />
       {fines?.length === 0 && <EmptyState>Nobody has to pay a fine.</EmptyState>}
       {adding && <FineDialog onClose={() => setAdding(false)} onSaved={saved} />}
