@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { addCopy, addMember, testContext } from '../../testing/fixtures.js';
+import { addBook, addCopy, addMember, testContext } from '../../testing/fixtures.js';
 import { addFine } from '../fines/fine.service.js';
 import { placeHold } from '../holds/hold.service.js';
 import { blockMember } from '../members/member.service.js';
-import { lend, listOpenLoans, loansOfMember, renewLoan, returnCopy } from './loan.service.js';
+import { lend, listOpenLoans, loansOfMember, renewAll, renewLoan, returnCopy } from './loan.service.js';
 
 describe('lending', () => {
   it('lends a copy for the number of days of the member type', () => {
@@ -77,6 +77,21 @@ describe('renewing', () => {
     expect(() => renewLoan(ctx, loan.id)).toThrow(/Somebody waits/);
     goTo('2026-12-23');
     expect(() => renewLoan(ctx, loan.id)).toThrow(/late/);
+  });
+});
+
+describe('renewing everything', () => {
+  it('renews what is possible and explains the rest', () => {
+    const { ctx, member, book, copy } = testContext();
+    const wanted = lend(ctx, member.id, copy.barcode);
+    const other = addBook(ctx, 'Other');
+    const loan = lend(ctx, member.id, addCopy(ctx, other.id).barcode);
+    placeHold(ctx, addMember(ctx, 'Bob').id, book.id);
+    expect(renewAll(ctx, member.id)).toEqual({
+      renewed: 1,
+      skipped: [{ title: 'The Quiet Harbour', reason: 'Somebody waits for this book.' }],
+    });
+    expect([wanted.renewals, loan.renewals]).toEqual([0, 1]);
   });
 });
 

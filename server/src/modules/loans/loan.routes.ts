@@ -7,6 +7,7 @@ import {
   lend,
   listOpenLoans,
   loansOfMember,
+  renewAll,
   renewLoan,
   returnCopy,
   toLoanItem,
@@ -32,6 +33,9 @@ export function loanRoutes(app: Express, ctx: Context): void {
   });
   app.post('/api/loans/return', (request, response) => {
     response.json(returnCopy(ctx, new Input(request.body).text('barcode', 'The barcode', 30)));
+  });
+  app.post('/api/members/:id/renew-loans', (request, response) => {
+    response.json(renewAll(ctx, idOf(request)));
   });
   app.post('/api/loans/:id/renew', (request, response) => {
     response.json(toLoanItem(ctx, renewLoan(ctx, idOf(request))));

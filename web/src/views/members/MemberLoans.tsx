@@ -5,13 +5,15 @@ import { EmptyState } from '../../components/EmptyState';
 import { ErrorMessage } from '../../components/ErrorMessage';
 import { useAction } from '../../hooks/useAction';
 import { useLoad } from '../../hooks/useLoad';
-import { day } from '../../lib/format';
+import { count, day } from '../../lib/format';
+import type { RenewAllResult } from '../../types/lending';
 import { LoanTable } from '../loans/LoanTable';
 
 export function MemberLoans({ memberId, onChanged }: { memberId: number; onChanged: () => void }) {
   const { busy, error, run } = useAction();
   const { data: loans, loadError, reload } = useLoad(() => loansApi.ofMember(memberId));
   const [showHistory, setShowHistory] = useState(false);
+  const [renewed, setRenewed] = useState<RenewAllResult | null>(null);
 
   const change = (action: () => Promise<unknown>) =>
     run(async () => {
@@ -20,12 +22,35 @@ export function MemberLoans({ memberId, onChanged }: { memberId: number; onChang
       onChanged();
     });
 
+  const renewAll = () => change(async () => setRenewed(await loansApi.renewAll(memberId)));
+
   const message = <ErrorMessage message={error || loadError} />;
   if (!loans) return message;
 
   return (
     <>
       {message}
+      {loans.open.length > 1 && (
+        <div className="renew-all">
+          <button type="button" disabled={busy} onClick={renewAll}>
+            Renew all
+          </button>
+        </div>
+      )}
+      {renewed && (
+        <div className="notice" role="status">
+          {count(renewed.renewed, 'loan')} renewed.
+          {renewed.skipped.length > 0 && (
+            <ul>
+              {renewed.skipped.map((loan) => (
+                <li key={loan.title}>
+                  Not renewed: {loan.title}. {loan.reason}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
       {loans.open.length === 0 && <EmptyState>No books at home.</EmptyState>}
       {loans.open.length > 0 && (
         <LoanTable

@@ -116,6 +116,27 @@ export function renewLoan(ctx: Context, id: number): Loan {
   return loan;
 }
 
+export interface RenewAllResult {
+  renewed: number;
+  skipped: { title: string; reason: string }[];
+}
+
+/** Renews every open loan of a member; the ones that cannot be renewed stay as they are, with the reason. */
+export function renewAll(ctx: Context, memberId: number): RenewAllResult {
+  ctx.store.members.get(memberId);
+  const result: RenewAllResult = { renewed: 0, skipped: [] };
+  for (const loan of openLoansOf(ctx, memberId)) {
+    const reason = renewProblem(ctx, loan);
+    if (reason) {
+      result.skipped.push({ title: toLoanItem(ctx, loan).title, reason });
+      continue;
+    }
+    renewLoan(ctx, loan.id);
+    result.renewed++;
+  }
+  return result;
+}
+
 export function toLoanItem(ctx: Context, loan: Loan): LoanItem {
   const copy = ctx.store.copies.get(loan.copyId);
   return {

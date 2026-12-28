@@ -14,6 +14,11 @@ export interface Loan {
   canRenew: boolean;
 }
 
+export interface RenewAllResult {
+  renewed: number;
+  skipped: { title: string; reason: string }[];
+}
+
 export interface ReturnResult {
   title: string;
   memberName: string;

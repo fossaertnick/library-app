@@ -154,6 +154,11 @@ a.shelf {
   margin: 0.3rem 0;
 }
 
+.renew-all {
+  margin-bottom: 0.8rem;
+  text-align: right;
+}
+
 .alarm {
   color: var(--danger);
 }

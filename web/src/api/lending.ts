@@ -1,4 +1,4 @@
-import type { Hold, Loan, NewPartnerLoan, PartnerLoan, PartnerLoanStatus, ReturnResult } from '../types/lending';
+import type { Hold, Loan, NewPartnerLoan, PartnerLoan, PartnerLoanStatus, RenewAllResult, ReturnResult } from '../types/lending';
 import { http, query } from './client';
 
 export const loansApi = {
@@ -7,6 +7,7 @@ export const loansApi = {
   lend: (memberId: number, barcode: string) => http.post<Loan>('/loans', { memberId, barcode }),
   return: (barcode: string) => http.post<ReturnResult>('/loans/return', { barcode }),
   renew: (id: number) => http.post<Loan>(`/loans/${id}/renew`),
+  renewAll: (memberId: number) => http.post<RenewAllResult>(`/members/${memberId}/renew-loans`),
 };
 
 export const holdsApi = {
