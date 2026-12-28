@@ -29,6 +29,7 @@ const GROUPS = [
       { to: '/fines', label: 'Fines' },
       { to: '/messages', label: 'Messages' },
       { to: '/events', label: 'Events' },
+      { to: '/clubs', label: 'Book clubs' },
       { to: '/announcements', label: 'Announcements' },
     ],
   },

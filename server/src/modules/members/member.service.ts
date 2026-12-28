@@ -112,6 +112,7 @@ export function removeMember(ctx: Context, id: number): void {
   for (const event of ctx.store.events.all()) {
     event.registrations = event.registrations.filter((r) => r.memberId !== id);
   }
+  for (const club of ctx.store.clubs.all()) club.memberIds = club.memberIds.filter((m) => m !== id);
   ctx.store.members.remove(id);
   record(ctx, 'members', `${member.name} is no longer a member`);
 }

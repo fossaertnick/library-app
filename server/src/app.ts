@@ -6,6 +6,7 @@ import { announcementRoutes } from './modules/announcements/announcement.routes.
 import { authorRoutes } from './modules/authors/author.routes.js';
 import { bookRoutes } from './modules/books/book.routes.js';
 import { calendarRoutes } from './modules/calendar/calendar.routes.js';
+import { clubRoutes } from './modules/clubs/club.routes.js';
 import { copyRoutes } from './modules/copies/copy.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { eventRoutes } from './modules/events/event.routes.js';
@@ -34,6 +35,7 @@ const MODULES = [
   authorRoutes,
   bookRoutes,
   calendarRoutes,
+  clubRoutes,
   copyRoutes,
   dashboardRoutes,
   eventRoutes,

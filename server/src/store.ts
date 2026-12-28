@@ -4,6 +4,7 @@ import type { Announcement } from './modules/announcements/announcement.model.js
 import type { Author } from './modules/authors/author.model.js';
 import type { Book } from './modules/books/book.model.js';
 import type { ClosingDay } from './modules/calendar/calendar.model.js';
+import type { BookClub } from './modules/clubs/club.model.js';
 import type { Copy } from './modules/copies/copy.model.js';
 import type { LibraryEvent } from './modules/events/event.model.js';
 import type { Fine } from './modules/fines/fine.model.js';
@@ -29,6 +30,7 @@ export class Store {
   readonly authors = new Table<Author>('author');
   readonly books = new Table<Book>('book');
   readonly closingDays = new Table<ClosingDay>('closing day');
+  readonly clubs = new Table<BookClub>('book club');
   readonly copies = new Table<Copy>('copy');
   readonly events = new Table<LibraryEvent>('event');
   readonly fines = new Table<Fine>('fine');

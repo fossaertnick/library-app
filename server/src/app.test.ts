@@ -20,6 +20,7 @@ describe('the API', () => {
       'authors',
       'books',
       'books/languages',
+      'clubs',
       'dashboard',
       'events',
       'fines',

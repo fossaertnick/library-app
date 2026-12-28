@@ -8,6 +8,8 @@ import { BookFormView } from './views/books/BookFormView';
 import { BookView } from './views/books/BookView';
 import { CatalogueView } from './views/books/CatalogueView';
 import { ImportView } from './views/books/ImportView';
+import { ClubsView } from './views/clubs/ClubsView';
+import { ClubView } from './views/clubs/ClubView';
 import { DashboardView } from './views/dashboard/DashboardView';
 import { DeskView } from './views/desk/DeskView';
 import { EventsView } from './views/events/EventsView';
@@ -70,6 +72,8 @@ export function App() {
           <Route path="/messages" element={<MessagesView />} />
           <Route path="/events" element={<EventsView />} />
           <Route path="/events/:id" element={<EventView />} />
+          <Route path="/clubs" element={<ClubsView />} />
+          <Route path="/clubs/:id" element={<ClubView />} />
           <Route path="/announcements" element={<AnnouncementsView />} />
           <Route path="/suggestions" element={<SuggestionsView />} />
           <Route path="/orders" element={<OrdersView />} />

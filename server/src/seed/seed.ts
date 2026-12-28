@@ -1,6 +1,7 @@
 import { today, type Context } from '../context.js';
 import { addDays, addMonths, weekdayOf } from '../lib/dates.js';
 import { saveAnnouncement } from '../modules/announcements/announcement.service.js';
+import { joinClub, planMeeting, saveClub } from '../modules/clubs/club.service.js';
 import { createEvent, register } from '../modules/events/event.service.js';
 import { placeHold } from '../modules/holds/hold.service.js';
 import { addToList, createReadingList } from '../modules/lists/list.service.js';
@@ -128,6 +129,10 @@ function addExtras(ctx: Context): void {
   const reading = createEvent(ctx, { title: 'Reading with Mira Holt', description: 'The author reads from her new book.', date: openDay(9), start: '19:00', end: '20:30', location: 'Reading room', capacity: 40 });
   createEvent(ctx, { title: 'Story hour', description: 'Stories for children from four to seven.', date: openDay(4), start: '14:00', end: '15:00', location: 'Children’s corner', capacity: 12 });
   for (const memberId of [1, 3, 6]) register(ctx, reading.id, memberId);
+
+  const club = saveClub(ctx, { name: 'Night readers', description: 'Crime novels, once a month.', maxMembers: 12 });
+  for (const memberId of [1, 2, 6]) joinClub(ctx, club.id, memberId);
+  planMeeting(ctx, club.id, { date: openDay(20), start: '19:30', bookId: 8 });
 
   saveAnnouncement(ctx, { title: 'New self-service desk', body: 'You can now lend and return books yourself next to the entrance.', isPinned: true });
   saveAnnouncement(ctx, { title: 'Winter reading', body: 'Read five books before spring and get a bookmark.', until: addDays(day, 60) });
