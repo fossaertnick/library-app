@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { testContext } from '../../testing/fixtures.js';
-import { lend } from '../loans/loan.service.js';
+import { addMember, testContext } from '../../testing/fixtures.js';
+import { placeHold } from '../holds/hold.service.js';
+import { lend, returnCopy } from '../loans/loan.service.js';
 import { addClosingDay, nextOpenDay } from './calendar.service.js';
 
 describe('closing days', () => {
@@ -18,6 +19,16 @@ describe('closing days', () => {
     const result = addClosingDay(ctx, { date: loan.dueOn, reason: 'Strike' });
     expect(result.movedLoans).toBe(1);
     expect(loan.dueOn > result.closingDay.date).toBe(true);
+  });
+
+  it('gives members an extra day to collect a hold', () => {
+    const { ctx, member, book, copy } = testContext();
+    lend(ctx, member.id, copy.barcode);
+    const hold = placeHold(ctx, addMember(ctx, 'Bob').id, book.id);
+    returnCopy(ctx, copy.barcode);
+    expect(hold.pickupBy).toBe('2026-12-08');
+    addClosingDay(ctx, { date: '2026-12-08', reason: 'Strike' });
+    expect(hold.pickupBy).toBe('2026-12-09');
   });
 
   it('refuses a day in the past, a Sunday and the same day twice', () => {

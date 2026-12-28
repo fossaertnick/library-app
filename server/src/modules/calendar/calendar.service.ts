@@ -18,7 +18,7 @@ export function nextOpenDay(ctx: Context, day: string): string {
 export const upcomingClosingDays = (ctx: Context): ClosingDay[] =>
   ctx.store.closingDays.where((c) => c.date >= today(ctx)).sort((a, b) => a.date.localeCompare(b.date));
 
-/** Adds a closing day. Loans that were due on that day move to the next open day. */
+/** Adds a closing day. Loans that were due on that day, and holds that had to be collected, move to the next open day. */
 export function addClosingDay(ctx: Context, body: unknown): { closingDay: ClosingDay; movedLoans: number } {
   const input = new Input(body);
   const date = input.day('date', 'The date');
@@ -30,6 +30,8 @@ export function addClosingDay(ctx: Context, body: unknown): { closingDay: Closin
   const closingDay = ctx.store.closingDays.insert({ date, reason });
   const due = ctx.store.loans.where((loan) => loan.returnedOn === null && loan.dueOn === date);
   for (const loan of due) loan.dueOn = nextOpenDay(ctx, date);
+  const pickups = ctx.store.holds.where((hold) => hold.status === 'ready' && hold.pickupBy === date);
+  for (const hold of pickups) hold.pickupBy = nextOpenDay(ctx, date);
   record(ctx, 'settings', `Closed on ${date}: ${reason}`);
   return { closingDay, movedLoans: due.length };
 }
