@@ -49,7 +49,7 @@ export function OrderBookDialog({ onClose, onSaved }: { onClose: () => void; onS
         </div>
         <ErrorMessage message={error} />
         <button type="submit" className="primary" disabled={busy || !book || supplierId === null}>
-          Add to the order
+          Add to draft
         </button>
       </Form>
     </BaseDialog>

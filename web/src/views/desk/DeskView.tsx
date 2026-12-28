@@ -6,7 +6,7 @@ import { ReturnPanel } from './ReturnPanel';
 
 type Tab = 'lend' | 'return';
 const TABS: { value: Tab; label: string }[] = [
-  { value: 'lend', label: 'Check out' },
+  { value: 'lend', label: 'Lend out' },
   { value: 'return', label: 'Return' },
 ];
 

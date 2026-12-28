@@ -47,7 +47,7 @@ export function BookView() {
         </button>
         {book.available === 0 && book.copies > 0 && (
           <button type="button" className="primary" onClick={() => setDialog('hold')}>
-            Place hold
+            Reserve
           </button>
         )}
         <Link to={`/books/${id}/edit`} className="button">

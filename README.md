@@ -40,7 +40,7 @@ npm run build    # types and the build
 
 | Part | Pages |
 |---|---|
-| Lending | Desk (check out and return with a barcode), loans, holds, books from other libraries |
+| Lending | Desk (lend out and return with a barcode), loans, holds, books from other libraries |
 | Collection | Catalogue, import from CSV, authors, genres, shelves, shelf checks, reading lists, reviews |
 | People | Members, fines, messages, events, announcements |
 | Buying | Suggestions of members, orders, suppliers |

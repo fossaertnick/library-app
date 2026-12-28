@@ -54,7 +54,7 @@ export function MemberView() {
   }
 
   async function remove(): Promise<void> {
-    if (!confirm(`End the membership of ${member?.name}?`)) return;
+    if (!confirm(`Close the account of ${member?.name}?`)) return;
     if (await run(() => membersApi.remove(id))) navigate('/members');
   }
 
@@ -78,7 +78,7 @@ export function MemberView() {
           Edit
         </button>
         <button type="button" className="danger" disabled={busy} onClick={remove}>
-          End membership
+          Close account
         </button>
       </PageHeader>
 

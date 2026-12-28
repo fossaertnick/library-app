@@ -50,7 +50,7 @@ export function LendPanel() {
           <h3>2. Books</h3>
           <ScanField
             label="Scan or type a barcode"
-            button="Check out"
+            button="Lend out"
             disabled={busy || problem !== null}
             onScan={lend}
           />

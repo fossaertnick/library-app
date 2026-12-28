@@ -23,13 +23,13 @@ export function HoldDialog({ bookId, title, onClose, onSaved }: Props) {
   }
 
   return (
-    <BaseDialog title="Place hold" onClose={onClose}>
+    <BaseDialog title="Reserve" onClose={onClose}>
       <Form onSubmit={place}>
         <p>The member gets a message as soon as "{title}" is back.</p>
         <MemberPicker selected={member} onSelect={setMember} />
         <ErrorMessage message={error} />
         <button type="submit" className="primary" disabled={busy || !member}>
-          Place hold
+          Reserve
         </button>
       </Form>
     </BaseDialog>
