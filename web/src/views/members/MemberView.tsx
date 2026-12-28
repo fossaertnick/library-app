@@ -4,7 +4,7 @@ import { membersApi } from '../../api/members';
 import { ErrorMessage } from '../../components/ErrorMessage';
 import { PageHeader } from '../../components/PageHeader';
 import { TabBar } from '../../components/TabBar';
-import { useAction } from '../../hooks/useAction';
+import { useChange } from '../../hooks/useChange';
 import { useLoad } from '../../hooks/useLoad';
 import { useRouteId } from '../../hooks/useRouteId';
 import { day } from '../../lib/format';
@@ -29,19 +29,13 @@ const TABS: { value: Tab; label: string }[] = [
 export function MemberView() {
   const id = useRouteId();
   const navigate = useNavigate();
-  const { busy, error, run } = useAction();
   const { data: member, loadError, reload } = useLoad(() => membersApi.get(id));
+  const { busy, error, run, change } = useChange(reload);
   const [tab, setTab] = useState<Tab>('loans');
   const [editing, setEditing] = useState(false);
 
   const message = <ErrorMessage message={error || loadError} />;
   if (!member) return message;
-
-  const change = (action: () => Promise<unknown>) =>
-    run(async () => {
-      await action();
-      await reload();
-    });
 
   function block(): void {
     const reason = prompt('Why can this member not borrow any more?')?.trim();

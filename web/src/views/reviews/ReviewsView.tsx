@@ -4,19 +4,13 @@ import { EmptyState } from '../../components/EmptyState';
 import { ErrorMessage } from '../../components/ErrorMessage';
 import { PageHeader } from '../../components/PageHeader';
 import { StarRating } from '../../components/StarRating';
-import { useAction } from '../../hooks/useAction';
+import { useChange } from '../../hooks/useChange';
 import { useLoad } from '../../hooks/useLoad';
 import { day } from '../../lib/format';
 
 export function ReviewsView() {
-  const { busy, error, run } = useAction();
   const { data: reviews, loadError, reload } = useLoad(reviewsApi.pending);
-
-  const decide = (action: () => Promise<unknown>) =>
-    run(async () => {
-      await action();
-      await reload();
-    });
+  const { busy, error, change: decide } = useChange(reload);
 
   return (
     <>

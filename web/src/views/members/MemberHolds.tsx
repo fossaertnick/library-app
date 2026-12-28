@@ -4,19 +4,13 @@ import { BookPicker } from '../../components/BookPicker';
 import { EmptyState } from '../../components/EmptyState';
 import { ErrorMessage } from '../../components/ErrorMessage';
 import { StatusBadge } from '../../components/StatusBadge';
-import { useAction } from '../../hooks/useAction';
+import { useChange } from '../../hooks/useChange';
 import { useLoad } from '../../hooks/useLoad';
 import { day } from '../../lib/format';
 
 export function MemberHolds({ memberId }: { memberId: number }) {
-  const { busy, error, run } = useAction();
   const { data: holds, loadError, reload } = useLoad(() => holdsApi.list({ memberId }));
-
-  const change = (action: () => Promise<unknown>) =>
-    run(async () => {
-      await action();
-      await reload();
-    });
+  const { busy, error, change } = useChange(reload);
 
   return (
     <>

@@ -3,25 +3,19 @@ import { finesApi } from '../../api/members';
 import { EmptyState } from '../../components/EmptyState';
 import { ErrorMessage } from '../../components/ErrorMessage';
 import { PageHeader } from '../../components/PageHeader';
-import { useAction } from '../../hooks/useAction';
+import { useChange } from '../../hooks/useChange';
 import { useLoad } from '../../hooks/useLoad';
 import { euro } from '../../lib/format';
 import { FineDialog } from './FineDialog';
 import { FineTable } from './FineTable';
 
 export function FinesView() {
-  const { busy, error, run } = useAction();
   const [showAll, setShowAll] = useState(false);
   const [adding, setAdding] = useState(false);
   const { data: fines, loadError, reload } = useLoad(() => finesApi.list({ all: showAll }), [showAll]);
+  const { busy, error, change } = useChange(reload);
 
   const open = (fines ?? []).filter((f) => !f.paidOn && !f.waivedOn).reduce((sum, f) => sum + f.amount, 0);
-
-  const change = (action: () => Promise<unknown>) =>
-    run(async () => {
-      await action();
-      await reload();
-    });
 
   function saved(): void {
     setAdding(false);

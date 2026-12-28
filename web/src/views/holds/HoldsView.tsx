@@ -3,22 +3,16 @@ import { holdsApi } from '../../api/lending';
 import { EmptyState } from '../../components/EmptyState';
 import { ErrorMessage } from '../../components/ErrorMessage';
 import { PageHeader } from '../../components/PageHeader';
-import { useAction } from '../../hooks/useAction';
+import { useChange } from '../../hooks/useChange';
 import { useLoad } from '../../hooks/useLoad';
 import { day, moment } from '../../lib/format';
 import type { Hold } from '../../types/lending';
 
 export function HoldsView() {
-  const { busy, error, run } = useAction();
   const { data: holds, loadError, reload } = useLoad(() => holdsApi.list());
+  const { busy, error, change } = useChange(reload);
   const ready = holds?.filter((h) => h.status === 'ready') ?? [];
   const waiting = holds?.filter((h) => h.status === 'waiting') ?? [];
-
-  const change = (action: () => Promise<unknown>) =>
-    run(async () => {
-      await action();
-      await reload();
-    });
 
   function cancel(hold: Hold): void {
     if (confirm(`Cancel the hold of ${hold.memberName} for "${hold.title}"?`)) {
