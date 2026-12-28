@@ -23,9 +23,6 @@ export function MembersView() {
   return (
     <>
       <PageHeader title="Members" subtitle={members ? count(members.length, 'member') : ''}>
-        <a href={membersApi.exportUrl(form)} className="button" download>
-          Export (CSV)
-        </a>
         <button type="button" className="primary" onClick={() => setAdding(true)}>
           New member
         </button>

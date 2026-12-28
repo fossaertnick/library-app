@@ -3,7 +3,6 @@ import { http, query } from './client';
 
 export const membersApi = {
   list: (filter: MemberFilter = {}) => http.get<Member[]>(`/members${query({ ...filter })}`),
-  exportUrl: (filter: MemberFilter) => `/api/members/export${query({ ...filter })}`,
   get: (id: number) => http.get<Member>(`/members/${id}`),
   register: (member: MemberInput) => http.post<Member>('/members', member),
   update: (id: number, member: MemberInput) => http.put<Member>(`/members/${id}`, member),

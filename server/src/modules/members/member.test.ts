@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { addMember, testContext } from '../../testing/fixtures.js';
 import { addFine, payFine } from '../fines/fine.service.js';
 import { lend, returnCopy } from '../loans/loan.service.js';
-import { membersAsCsv } from './member.export.js';
 import { blockMember, listMembers, registerMember, removeMember, renewMembership, updateMember } from './member.service.js';
 
 describe('members', () => {
@@ -25,7 +24,6 @@ describe('members', () => {
     blockMember(ctx, member.id, 'Damaged books');
     expect(listMembers(ctx, { state: 'blocked' }).map((m) => m.name)).toEqual(['Ann Baker']);
     expect(listMembers(ctx, { state: 'expired' }).map((m) => m.name)).toEqual(['Dirk']);
-    expect(membersAsCsv(ctx, { state: 'expired' })).toContain('C0002,Dirk');
   });
 
   it('renews from the old end date, or from today when it ended', () => {

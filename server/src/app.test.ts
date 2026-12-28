@@ -69,11 +69,11 @@ describe('the API', () => {
     expect(back.body.loan.returnedOn).toBe('2026-12-01');
   });
 
-  it('downloads the member list as CSV', async () => {
+  it('downloads the loans per month as CSV', async () => {
     const { app } = seededApp();
-    const response = await request(app).get('/api/members/export?type=student');
+    const response = await request(app).get('/api/reports/loans.csv');
     expect(response.headers['content-type']).toContain('text/csv');
-    expect(response.text.startsWith('card,name,email')).toBe(true);
+    expect(response.text.startsWith('month,loans,returns')).toBe(true);
   });
 
   it('runs the daily tasks twice without doing the work twice', () => {
