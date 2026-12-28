@@ -3,6 +3,7 @@ import { addDays, daysBetween } from '../../lib/dates.js';
 import { conflict } from '../../lib/errors.js';
 import { record } from '../activity/activity.service.js';
 import { nextOpenDay } from '../calendar/calendar.service.js';
+import type { Condition } from '../copies/copy.model.js';
 import { copyByBarcode } from '../copies/copy.service.js';
 import { addFine, balanceOf, lateFine } from '../fines/fine.service.js';
 import type { Fine } from '../fines/fine.model.js';
@@ -62,11 +63,18 @@ export interface ReturnResult {
   title: string;
   memberName: string;
   fine: Fine | null;
+  damageFine: Fine | null;
   keptFor: { hold: Hold; memberName: string } | null; // the book has to stay at the desk
 }
 
-/** Takes a copy back: adds a fine when it is late, and keeps it at the desk when somebody waits for it. */
-export function returnCopy(ctx: Context, barcode: string): ReturnResult {
+/** What the staff sees when a book comes back. */
+export interface ReturnCheck {
+  condition?: Condition;
+  damageAmount?: number; // what the member pays for damage
+}
+
+/** Takes a copy back: adds a fine when it is late or damaged, and keeps it at the desk when somebody waits for it. */
+export function returnCopy(ctx: Context, barcode: string, check: ReturnCheck = {}): ReturnResult {
   const copy = copyByBarcode(ctx, barcode);
   const loan = ctx.store.loans.first((l) => l.copyId === copy.id && l.returnedOn === null);
   if (!loan) throw conflict(`Copy ${copy.barcode} is not on loan.`);
@@ -80,6 +88,10 @@ export function returnCopy(ctx: Context, barcode: string): ReturnResult {
     amount > 0
       ? addFine(ctx, { memberId: member.id, loanId: loan.id, reason: 'late', amount, note: book.title })
       : null;
+  if (check.condition) copy.condition = check.condition;
+  const damageFine = check.damageAmount
+    ? addFine(ctx, { memberId: member.id, loanId: loan.id, reason: 'damage', amount: check.damageAmount, note: book.title })
+    : null;
   const hold = assignToNextHold(ctx, copy);
   record(ctx, 'lending', `"${book.title}" returned by ${member.name}`);
   return {
@@ -87,6 +99,7 @@ export function returnCopy(ctx: Context, barcode: string): ReturnResult {
     title: book.title,
     memberName: member.name,
     fine,
+    damageFine,
     keptFor: hold && { hold, memberName: ctx.store.members.get(hold.memberId).name },
   };
 }

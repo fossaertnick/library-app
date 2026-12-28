@@ -2,6 +2,7 @@ import type { Express } from 'express';
 import type { Context } from '../../context.js';
 import { idOf, queryOf } from '../../lib/http.js';
 import { Input } from '../../lib/input.js';
+import { CONDITIONS } from '../copies/copy.model.js';
 import {
   borrowProblem,
   lend,
@@ -31,8 +32,14 @@ export function loanRoutes(app: Express, ctx: Context): void {
     const loan = lend(ctx, memberId, input.text('barcode', 'The barcode', 30));
     response.status(201).json(toLoanItem(ctx, loan));
   });
+  // The desk only sends the barcode; the loan lists also send the condition of the book
   app.post('/api/loans/return', (request, response) => {
-    response.json(returnCopy(ctx, new Input(request.body).text('barcode', 'The barcode', 30)));
+    const input = new Input(request.body);
+    const result = returnCopy(ctx, input.text('barcode', 'The barcode', 30), {
+      condition: input.has('condition') ? input.oneOf('condition', 'The condition', CONDITIONS) : undefined,
+      damageAmount: input.has('damageAmount') ? input.amount('damageAmount', 'The amount', 500) : undefined,
+    });
+    response.json(result);
   });
   app.post('/api/members/:id/renew-loans', (request, response) => {
     response.json(renewAll(ctx, idOf(request)));

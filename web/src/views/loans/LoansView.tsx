@@ -8,8 +8,9 @@ import { PageHeader } from '../../components/PageHeader';
 import { useAction } from '../../hooks/useAction';
 import { useLoad } from '../../hooks/useLoad';
 import { count } from '../../lib/format';
-import type { Loan } from '../../types/lending';
+import type { Loan, ReturnResult } from '../../types/lending';
 import { LoanTable } from './LoanTable';
+import { ReturnDialog } from './ReturnDialog';
 
 export function LoansView() {
   const [params] = useSearchParams();
@@ -17,6 +18,7 @@ export function LoansView() {
   const [onlyLate, setOnlyLate] = useState(params.get('late') === '1');
   const [search, setSearch] = useState('');
   const [notice, setNotice] = useState('');
+  const [returning, setReturning] = useState<Loan | null>(null);
   const { data: loans, loadError, reload } = useLoad(() => loansApi.list(onlyLate), [onlyLate]);
 
   const needle = search.trim().toLowerCase();
@@ -30,12 +32,11 @@ export function LoansView() {
       await reload();
     });
 
-  const takeBack = (loan: Loan) =>
-    run(async () => {
-      const { title, keptFor } = await loansApi.return(loan.barcode);
-      setNotice(`"${title}" is back.${keptFor ? ` Keep it at the desk for ${keptFor.memberName}.` : ''}`);
-      await reload();
-    });
+  function returned({ title, keptFor }: ReturnResult): void {
+    setReturning(null);
+    setNotice(`"${title}" is back.${keptFor ? ` Keep it at the desk for ${keptFor.memberName}.` : ''}`);
+    void reload();
+  }
 
   const sendReminders = () =>
     run(async () => {
@@ -67,8 +68,9 @@ export function LoansView() {
         </p>
       )}
       <ErrorMessage message={error || loadError} />
-      {shown.length > 0 && <LoanTable loans={shown} busy={busy} showMember onRenew={renew} onReturn={takeBack} />}
+      {shown.length > 0 && <LoanTable loans={shown} busy={busy} showMember onRenew={renew} onReturn={setReturning} />}
       {loans && shown.length === 0 && <EmptyState>No loans found.</EmptyState>}
+      {returning && <ReturnDialog loan={returning} onClose={() => setReturning(null)} onReturned={returned} />}
     </>
   );
 }

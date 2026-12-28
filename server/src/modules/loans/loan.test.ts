@@ -54,6 +54,15 @@ describe('returning', () => {
     expect(ctx.store.holds.get(1).status).toBe('collected');
   });
 
+  it('saves the condition and adds a fine for damage', () => {
+    const { ctx, member, copy } = testContext();
+    lend(ctx, member.id, copy.barcode);
+    const { fine, damageFine } = returnCopy(ctx, copy.barcode, { condition: 'damaged', damageAmount: 6 });
+    expect(copy.condition).toBe('damaged');
+    expect(fine).toBeNull();
+    expect(damageFine).toMatchObject({ reason: 'damage', amount: 6, note: 'The Quiet Harbour' });
+  });
+
   it('refuses a copy that is not on loan', () => {
     const { ctx, copy } = testContext();
     expect(() => returnCopy(ctx, copy.barcode)).toThrow(/not on loan/);

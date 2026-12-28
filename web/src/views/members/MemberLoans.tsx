@@ -6,12 +6,14 @@ import { ErrorMessage } from '../../components/ErrorMessage';
 import { useAction } from '../../hooks/useAction';
 import { useLoad } from '../../hooks/useLoad';
 import { count, day } from '../../lib/format';
-import type { RenewAllResult } from '../../types/lending';
+import type { Loan, RenewAllResult } from '../../types/lending';
 import { LoanTable } from '../loans/LoanTable';
+import { ReturnDialog } from '../loans/ReturnDialog';
 
 export function MemberLoans({ memberId, onChanged }: { memberId: number; onChanged: () => void }) {
   const { busy, error, run } = useAction();
   const { data: loans, loadError, reload } = useLoad(() => loansApi.ofMember(memberId));
+  const [returning, setReturning] = useState<Loan | null>(null);
   const [showHistory, setShowHistory] = useState(false);
   const [renewed, setRenewed] = useState<RenewAllResult | null>(null);
 
@@ -23,6 +25,8 @@ export function MemberLoans({ memberId, onChanged }: { memberId: number; onChang
     });
 
   const renewAll = () => change(async () => setRenewed(await loansApi.renewAll(memberId)));
+
+  const returned = () => change(async () => setReturning(null));
 
   const message = <ErrorMessage message={error || loadError} />;
   if (!loans) return message;
@@ -57,9 +61,11 @@ export function MemberLoans({ memberId, onChanged }: { memberId: number; onChang
           loans={loans.open}
           busy={busy}
           onRenew={(loan) => change(() => loansApi.renew(loan.id))}
-          onReturn={(loan) => change(() => loansApi.return(loan.barcode))}
+          onReturn={setReturning}
         />
       )}
+
+      {returning && <ReturnDialog loan={returning} onClose={() => setReturning(null)} onReturned={returned} />}
 
       {loans.history.length > 0 && (
         <button type="button" className="link space-above" onClick={() => setShowHistory(!showHistory)}>

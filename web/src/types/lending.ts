@@ -1,3 +1,5 @@
+import type { Condition } from './books';
+
 export interface Loan {
   id: number;
   copyId: number;
@@ -19,10 +21,17 @@ export interface RenewAllResult {
   skipped: { title: string; reason: string }[];
 }
 
+/** What the staff fills in when a book comes back. */
+export interface ReturnCheck {
+  condition: Condition;
+  damageAmount: number;
+}
+
 export interface ReturnResult {
   title: string;
   memberName: string;
   fine: { id: number; amount: number } | null;
+  damageFine: { id: number; amount: number } | null;
   keptFor: { memberName: string; hold: { pickupBy: string | null } } | null;
 }
 
