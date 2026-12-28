@@ -102,22 +102,3 @@ a + .small,
   background: var(--success-soft);
   border-radius: 8px;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #e5e7eb;
-    --muted: #9ca3af;
-    --line: #374151;
-    --paper: #1f2937;
-    --background: #111827;
-    --accent: #3aa39c;
-    --accent-soft: #1c4744;
-    --danger: #f59a8f;
-    --danger-soft: #4a1f1b;
-    --warning: #f3c677;
-    --warning-soft: #46330f;
-    --success: #7fd6a0;
-    --success-soft: #173d27;
-    color-scheme: dark;
-  }
-}
