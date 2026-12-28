@@ -90,8 +90,8 @@ a {
 }
 
 /* a remark right after a link or a badge */
-a + .small,
-.badge + .small {
+a + span.small,
+.badge + span.small {
   margin-left: 0.4rem;
 }
 
