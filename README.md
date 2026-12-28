@@ -2,8 +2,8 @@
 
 An app for the staff of a small public library: the catalogue, lending at the desk, members, events and buying new books.
 
-- `server/`: the API. Fastify and TypeScript, data in memory, filled with example data at every start.
-- `web/`: the screens. Vue 3 with Vite.
+- `server/`: the API. Express and TypeScript, data in memory, filled with example data at every start.
+- `web/`: the screens. React with Vite.
 
 ## Start
 
@@ -58,4 +58,4 @@ npm run build    # types and the build
 
 ## Structure
 
-Every part of the server is a folder in `server/src/modules` with a model, a service with the rules, the routes, and a test. `server/src/lib` holds what they share. In `web/src`, every page has its own folder in `views`; calls to the API are in `api`.
+Every part of the server is a folder in `server/src/modules` with a model, a service with the rules, the routes, and a test. `server/src/lib` holds what they share. In `web/src`, every page has its own folder in `views`; calls to the API are in `api`, shared parts in `components` and `hooks`.

@@ -1,4 +1,4 @@
-import Fastify, { type FastifyInstance } from 'fastify';
+import express, { type ErrorRequestHandler, type Express } from 'express';
 import type { Context } from './context.js';
 import { AppError } from './lib/errors.js';
 import { activityRoutes } from './modules/activity/activity.routes.js';
@@ -56,23 +56,25 @@ const MODULES = [
   supplierRoutes,
 ];
 
-export function createApp(ctx: Context): FastifyInstance {
-  const app = Fastify();
+const handleError: ErrorRequestHandler = (error, _request, response, _next) => {
+  if (error instanceof AppError) {
+    response.status(error.status).json({ message: error.message });
+    return;
+  }
+  const status = (error as { status?: number }).status ?? 500;
+  if (status >= 500) console.error(error);
+  response.status(status).json({ message: status >= 500 ? 'Something went wrong.' : 'The request is not valid.' });
+};
 
-  app.setErrorHandler((error, _request, reply) => {
-    if (error instanceof AppError) {
-      void reply.status(error.status).send({ message: error.message });
-      return;
-    }
-    const status = (error as { statusCode?: number }).statusCode ?? 500;
-    if (status >= 500) console.error(error);
-    void reply.status(status).send({ message: status >= 500 ? 'Something went wrong.' : 'The request is not valid.' });
-  });
-
-  app.setNotFoundHandler((_request, reply) => {
-    void reply.status(404).send({ message: 'This address does not exist.' });
-  });
+export function createApp(ctx: Context): Express {
+  const app = express();
+  app.use(express.json({ limit: '1mb' }));
 
   for (const register of MODULES) register(app, ctx);
+
+  app.use((_request, response) => {
+    response.status(404).json({ message: 'This address does not exist.' });
+  });
+  app.use(handleError);
   return app;
 }

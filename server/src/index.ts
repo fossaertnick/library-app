@@ -8,7 +8,7 @@ const ctx = createContext();
 seed(ctx);
 
 const app = createApp(ctx);
-app.listen({ port, host: '127.0.0.1' }).then(() => console.log(`Library API on http://localhost:${port}`));
+app.listen(port, '127.0.0.1', () => console.log(`Library API on http://localhost:${port}`));
 
 // The daily tasks run at the start and then every hour; each of them can safely run more than once a day
 runDailyTasks(ctx);

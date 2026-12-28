@@ -1,22 +1,26 @@
-import type { FastifyInstance } from 'fastify';
+import type { Express } from 'express';
 import type { Context } from '../../context.js';
 import { idOf } from '../../lib/http.js';
 import { Input } from '../../lib/input.js';
 import { finishStocktake, listStocktakes, scan, startStocktake, stocktakeResult } from './stocktake.service.js';
 
-export function stocktakeRoutes(app: FastifyInstance, ctx: Context): void {
-  app.get('/api/stocktakes', async () => listStocktakes(ctx));
-  app.get('/api/stocktakes/:id', async (request) => stocktakeResult(ctx, idOf(request)));
-  app.post('/api/stocktakes', async (request, reply) => {
+export function stocktakeRoutes(app: Express, ctx: Context): void {
+  app.get('/api/stocktakes', (_request, response) => {
+    response.json(listStocktakes(ctx));
+  });
+  app.get('/api/stocktakes/:id', (request, response) => {
+    response.json(stocktakeResult(ctx, idOf(request)));
+  });
+  app.post('/api/stocktakes', (request, response) => {
     const shelfId = new Input(request.body).int('shelfId', 'The shelf', 1, Number.MAX_SAFE_INTEGER);
-    return reply.status(201).send(startStocktake(ctx, shelfId));
+    response.status(201).json(startStocktake(ctx, shelfId));
   });
-  app.post('/api/stocktakes/:id/scan', async (request) => {
+  app.post('/api/stocktakes/:id/scan', (request, response) => {
     scan(ctx, idOf(request), new Input(request.body).text('barcode', 'The barcode', 30));
-    return stocktakeResult(ctx, idOf(request));
+    response.json(stocktakeResult(ctx, idOf(request)));
   });
-  app.post('/api/stocktakes/:id/finish', async (request) => {
+  app.post('/api/stocktakes/:id/finish', (request, response) => {
     finishStocktake(ctx, idOf(request), new Input(request.body).flag('reportMissing'));
-    return stocktakeResult(ctx, idOf(request));
+    response.json(stocktakeResult(ctx, idOf(request)));
   });
 }
